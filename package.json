@@ -1,0 +1,18 @@
+{
+  "scripts": {
+    "start": "node server.mjs",
+    "test:live": "node --test live.test.mjs research-tools.test.mjs research.test.mjs",
+    "build": "node build.mjs",
+    "test": "node --test live.test.mjs research-tools.test.mjs research.test.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "^11.16.2"
+  },
+  "name": "wenjing-research-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "问径：面向经管社科研究的对话与证据工作区",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="问径：从数据、文献到研究方向筛选的研究工作区。">
+  <title>问径 · 和你的数据一起找问题</title>
+  <style>/* APP_CSS */</style>
+  <script>
+    // This file is the build template. Opening it directly should show the built prototype.
+    if (document.querySelector('style')?.textContent.includes('APP_CSS')) {
+      location.replace(new URL('../问径-交互原型.html', location.href));
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#composer">跳到输入框</a>
+  <header class="topbar">
+    <button class="brand" type="button" data-action="home" aria-label="问径，回到研究起点">
+      <span class="brand-symbol" aria-hidden="true">↗</span><span>问径<small>RESEARCH COMPANION</small></span>
+    </button>
+    <span class="workspace-label">研究工作区</span>
+    <div class="header-actions">
+      <button id="knowledge-button" class="knowledge-button" type="button" data-action="open-library">我的知识库 <span id="library-count"></span></button>
+      <button class="icon-button" type="button" data-action="export" title="导出与恢复" aria-label="导出与恢复">↥</button>
+      <button class="icon-button" type="button" data-action="reset" title="重新开始" aria-label="重新开始">↺</button>
+    </div>
+  </header>
+  <div class="mobile-tabs" role="group" aria-label="工作区视图"><button type="button" data-mobile="chat" aria-pressed="true">对话</button><button type="button" data-mobile="result" aria-pressed="false">结果 <span id="mobile-result-dot"></span></button></div>
+  <main class="workspace" aria-label="研究工作区">
+    <section class="chat-panel" aria-label="研究对话">
+      <div class="chat-heading"><div><span class="eyebrow">研究讨论</span><h1 id="project-title">从任何研究起点开始</h1></div><button class="text-button" type="button" data-action="history">本轮记录 <span id="record-count">0</span></button></div>
+      <div id="research-task" class="research-task" hidden></div>
+      <div class="chat-scroll" id="chat-scroll"><div id="messages" role="log" aria-label="对话记录" aria-live="off"></div></div>
+      <div id="run-bar" class="run-bar" hidden></div>
+      <div class="composer-wrap">
+        <div id="suggestions" class="suggestions" role="group" aria-label="建议请求"></div>
+        <form id="composer-form">
+          <label class="sr-only" for="composer">给研究助手的消息</label>
+          <textarea id="composer" rows="2" placeholder="说说你已有的数据、想法、文献或分析结果…" maxlength="4000"></textarea>
+          <div class="composer-bottom"><button type="button" class="attach-button" data-action="upload-papers" title="添加论文到知识库" aria-label="添加论文到知识库">＋</button><span>可添加论文；研究数据仅描述字段</span><button id="send-button" type="submit" aria-label="发送消息" title="发送消息">↑</button></div>
+        </form>
+        <div class="composer-note">资料保存在本机 · 研究条件可随时修改</div>
+      </div>
+    </section>
+    <aside class="result-panel" aria-label="研究材料">
+      <div class="result-header"><div><span class="eyebrow" id="result-eyebrow">数据</span><h2 id="result-title">这份数据能回答什么？</h2></div><span class="result-status" id="result-status">等待开始</span></div>
+      <div id="artifact-tabs" class="artifact-tabs" role="tablist" aria-label="研究材料">
+        <button id="tab-data" type="button" role="tab" data-artifact="data" aria-controls="artifact" aria-selected="true">数据说明</button>
+        <button id="tab-map" type="button" role="tab" data-artifact="map" aria-controls="artifact" aria-selected="false">方向图</button>
+        <button id="tab-papers" type="button" role="tab" data-artifact="papers" aria-controls="artifact" aria-selected="false">文献对照</button>
+        <button id="tab-variables" type="button" role="tab" data-artifact="variables" aria-controls="artifact" aria-selected="false">变量方案 <span id="review-count"></span></button>
+        <button id="tab-plan" type="button" role="tab" data-artifact="plan" aria-controls="artifact" aria-selected="false">研究安排</button>
+      </div>
+      <div id="artifact" class="artifact" role="tabpanel" aria-labelledby="tab-data"></div>
+    </aside>
+  </main>
+  <main id="library-panel" class="library-panel" aria-label="论文知识库" hidden></main>
+  <div id="paper-drop-overlay" class="paper-drop-overlay" hidden><div>松开以导入论文<small>PDF、TXT 或 Markdown</small></div></div>
+  <input type="file" id="paper-files" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" multiple hidden>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-heading"><h2 id="modal-title">研究讨论</h2><button type="button" class="icon-button" data-action="close-modal" aria-label="关闭弹窗">×</button></div><div id="modal-body"></div></dialog>
+  <input type="file" id="record-file" accept=".json,application/json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <script>/* MARKED_JS */</script>
+  <script>/* PURIFY_JS */</script>
+  <script>/* CONTENT_JS */</script>
+  <script>/* APP_JS */</script>
+  <script>/* WORKSPACE_JS */</script>
+  <script id="pdf-engine" type="application/octet-stream">PDF_ENGINE_BASE64</script>
+  <script id="pdf-worker" type="application/octet-stream">PDF_WORKER_BASE64</script>
+  <script>/* KNOWLEDGE_JS */</script>
+  <!-- THIRD_PARTY_NOTICES -->
+</body>
+</html>
